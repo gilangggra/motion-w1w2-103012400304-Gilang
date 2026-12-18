@@ -70,6 +70,43 @@ const List<Movie> movies = [
 
 const Map<String, Color> genreColor = {
   "Komedi": Color(0xFF43A047),
-  "Petualang": Color(0xFF1E88E5),
+  "Petualangan": Color(0xFF1E88E5),
   "Drama": Color(0xFFFB8C00),
 };
+
+int getTotalMovies(List<Movie> list) => list.length;
+
+double getAverage(List<Movie> list) {
+  if (list.isEmpty) {
+    return 0;
+  }
+
+  double total = 0;
+  for (int i = 0; i < list.length; i = i + 1) {
+    total = total + list[i].rating;
+  }
+
+  return total / list.length;
+}
+
+int countTop(List<Movie> list) {
+  int count = 0;
+
+  for (int i = 0; i < list.length; i = i + 1) {
+    if (list[i].rating >= 8.3) {
+      count = count + 1;
+    }
+  }
+
+  return count;
+}
+
+String getLabel(Movie movie) {
+  if (movie.badge != null) {
+    return movie.badge!;
+  } else if (movie.rating >= 8.3) {
+    return "Wajib Tonton";
+  } else {
+    return movie.genre;
+  }
+}
