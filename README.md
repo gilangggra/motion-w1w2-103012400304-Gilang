@@ -1,17 +1,14 @@
-# motion_w1w2
+# Motion Showcase — Film Favorit Gilang (Motion+)
 
-A new Flutter project.
+## Identitas
+- **Nama Lengkap:** Gilang Ramadan
+- **NIM:** 103012400304
 
-## Getting Started
+## Tema yang Dipilih
+**Katalog Favorit Mini** (Katalog Film Animasi Favorit)
 
-This project is a starting point for a Flutter application.
+## Deskripsi Singkat Aplikasi
+Aplikasi Flutter 1 halaman statis bertema katalog film animasi favorit dengan gaya antarmuka Motion+. Seluruh data header, daftar film, perhitungan statistik otomatis (total film, rata-rata rating, jumlah wajib tonton), serta warna dan label badge dikelola melalui model data dan fungsi Dart.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Screenshot Aplikasi
+![Screenshot Aplikasi Motion Showcase](screenshots/Screenshot_2026-12-19-14-57-22-69.jpg)
