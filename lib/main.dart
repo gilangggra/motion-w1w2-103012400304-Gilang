@@ -344,37 +344,95 @@ class ShowcasePage extends StatelessWidget {
                                 ),
 
                                 const SizedBox(height: 3),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 3,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color:
-                                        (genreColor[movies[i].genre] ??
-                                                const Color(0xFF1E88E5))
-                                            .withValues(alpha: 0.14),
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: Text(
-                                    getLabel(movies[i]),
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.bold,
-                                      color:
-                                          genreColor[movies[i].genre] ??
-                                          const Color(0xFF1E88E5),
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color:
+                                            (genreColor[movies[i].genre] ??
+                                                    const Color(0xFF1E88E5))
+                                                .withValues(alpha: 0.14),
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: Text(
+                                        getLabel(movies[i]),
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.bold,
+                                          color:
+                                              genreColor[movies[i].genre] ??
+                                              const Color(0xFF1E88E5),
+                                        ),
+                                      ),
                                     ),
-                                  ),
+
+                                    const SizedBox(width: 8),
+
+                                    const Icon(
+                                      Icons.star,
+                                      size: 16,
+                                      color: Color(0xFFF59E0B),
+                                    ),
+
+                                    const SizedBox(width: 3),
+
+                                    Text(
+                                      movies[i].rating.toStringAsFixed(1),
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xFF0A2E73),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
+                          ),
+
+                          const SizedBox(width: 8),
+
+                          ElevatedButton(
+                            onPressed: () =>
+                                debugPrint("Memutar ${movies[i].title}"),
+                            style: ElevatedButton.styleFrom(
+                              shape: const CircleBorder(),
+                              backgroundColor: const Color(0xFF2563EB),
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(42, 42),
+                              padding: EdgeInsets.zero,
+                            ),
+                            child: const Icon(Icons.play_arrow, size: 22),
                           ),
                         ],
                       ),
                     ],
                   ),
                 ),
+
+              const SizedBox(height: 10),
+
+              ElevatedButton.icon(
+                onPressed: () =>
+                    debugPrint("Rekomendasi dari $totalFilm film favorit"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF0A2E73),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(14),
+                  ),
+                ),
+                icon: const Icon(Icons.grid_view_rounded),
+                label: const Text(
+                  "Lihat Semua Film",
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                ),
+              ),
             ],
           ),
         ),
