@@ -344,28 +344,51 @@ class ShowcasePage extends StatelessWidget {
                                 ),
 
                                 const SizedBox(height: 3),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 3,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color:
-                                        (genreColor[movies[i].genre] ??
-                                                const Color(0xFF1E88E5))
-                                            .withValues(alpha: 0.14),
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: Text(
-                                    getLabel(movies[i]),
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.bold,
-                                      color:
-                                          genreColor[movies[i].genre] ??
-                                          const Color(0xFF1E88E5),
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color:
+                                            (genreColor[movies[i].genre] ??
+                                                    const Color(0xFF1E88E5))
+                                                .withValues(alpha: 0.14),
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: Text(
+                                        getLabel(movies[i]),
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.bold,
+                                          color:
+                                              genreColor[movies[i].genre] ??
+                                              const Color(0xFF1E88E5),
+                                        ),
+                                      ),
                                     ),
-                                  ),
+
+                                    const SizedBox(width: 8),
+
+                                    const Icon(
+                                      Icons.star,
+                                      size: 16,
+                                      color: Color(0xFFF59E0B),
+                                    ),
+
+                                    const SizedBox(width: 3),
+
+                                    Text(
+                                      movies[i].rating.toStringAsFixed(1),
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xFF0A2E73),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
@@ -384,29 +407,6 @@ class ShowcasePage extends StatelessWidget {
                               padding: EdgeInsets.zero,
                             ),
                             child: const Icon(Icons.play_arrow, size: 22),
-                          ),
-
-                          const SizedBox(width: 2),
-
-                          Row(
-                            children: [
-                              Text(
-                                movies[i].rating.toStringAsFixed(1),
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFF0A2E73),
-                                ),
-                              ),
-
-                              const SizedBox(width: 2),
-
-                              const Icon(
-                                Icons.star,
-                                size: 16,
-                                color: Color(0xFFF59E0B),
-                              ),
-                            ],
                           ),
                         ],
                       ),
@@ -427,9 +427,9 @@ class ShowcasePage extends StatelessWidget {
                     borderRadius: BorderRadiusGeometry.circular(14),
                   ),
                 ),
-                icon: const Icon(Icons.shuffle),
+                icon: const Icon(Icons.grid_view_rounded),
                 label: const Text(
-                  "Rekomendasi Acak",
+                  "Lihat Semua Film",
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                 ),
               ),
