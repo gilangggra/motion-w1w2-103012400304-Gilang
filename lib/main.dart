@@ -336,7 +336,7 @@ class ShowcasePage extends StatelessWidget {
                                 const SizedBox(height: 3),
 
                                 Text(
-                                  "${movies[i].genre} ${movies[i].duration}",
+                                  "${movies[i].genre} • ${movies[i].duration}",
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.black54,
