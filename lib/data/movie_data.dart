@@ -55,7 +55,7 @@ const List<Movie> movies = [
     duration: "1 Jam 40 Menit",
     rating: 8.2,
     poster: "assets/images/film_nemo.png",
-    badge: "Wajib Tonton",
+    badge: "Petualangan",
   ),
 
   Movie(
@@ -64,7 +64,7 @@ const List<Movie> movies = [
     duration: "1 Jam 21 Menit",
     rating: 8.3,
     poster: "assets/images/film_toy_story.png",
-    badge: "Wajib Tonton",
+    badge: "Klasik Favorit",
   ),
 ];
 
@@ -86,7 +86,8 @@ double getAverage(List<Movie> list) {
     total = total + list[i].rating;
   }
 
-  return total / list.length;
+  double average = total / list.length;
+  return double.parse(average.toStringAsFixed(1));
 }
 
 int countTop(List<Movie> list) {
