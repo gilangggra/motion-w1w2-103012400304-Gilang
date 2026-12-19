@@ -370,11 +370,69 @@ class ShowcasePage extends StatelessWidget {
                               ],
                             ),
                           ),
+
+                          const SizedBox(width: 8),
+
+                          ElevatedButton(
+                            onPressed: () =>
+                                debugPrint("Memutar ${movies[i].title}"),
+                            style: ElevatedButton.styleFrom(
+                              shape: const CircleBorder(),
+                              backgroundColor: const Color(0xFF2563EB),
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(42, 42),
+                              padding: EdgeInsets.zero,
+                            ),
+                            child: const Icon(Icons.play_arrow, size: 22),
+                          ),
+
+                          const SizedBox(width: 2),
+
+                          Row(
+                            children: [
+                              Text(
+                                movies[i].rating.toStringAsFixed(1),
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF0A2E73),
+                                ),
+                              ),
+
+                              const SizedBox(width: 2),
+
+                              const Icon(
+                                Icons.star,
+                                size: 16,
+                                color: Color(0xFFF59E0B),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ],
                   ),
                 ),
+
+              const SizedBox(height: 10),
+
+              ElevatedButton.icon(
+                onPressed: () =>
+                    debugPrint("Rekomendasi dari $totalFilm film favorit"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF0A2E73),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(14),
+                  ),
+                ),
+                icon: const Icon(Icons.shuffle),
+                label: const Text(
+                  "Rekomendasi Acak",
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                ),
+              ),
             ],
           ),
         ),
